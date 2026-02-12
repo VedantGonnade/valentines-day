@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For You 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #ffe6f0, #fff0f5);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      padding: 40px;
+      max-width: 500px;
+      width: 90%;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: opacity 0.4s ease;
+    }
+
+    .fade-out {
+      opacity: 0;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 30px;
+      color: #333;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 30px;
+      background: #ff4d88;
+      color: white;
+      cursor: pointer;
+      margin: 10px;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: #ff3377;
+    }
+
+    #noBtn {
+      position: relative;
+      background: #999;
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff4d88;
+      font-size: 20px;
+      animation: floatUp 2s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      to {
+        transform: translateY(-200px) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #f0f;
+      animation: confettiFall 3s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes confettiFall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="container">
+    <h1 id="text">I need to ask you something.<br>But I want to do it properly.</h1>
+    <div id="buttons"></div>
+  </div>
+
+  <script>
+    const steps = [
+      {
+        text: "I need to ask you something.<br>But I want to do it properly.",
+        buttons: ["Okay…"]
+      },
+      {
+        text: "This will only take a minute.<br>Are you okay answering a few questions?",
+        buttons: ["Yes"]
+      },
+      {
+        text: "Important question first.<br>Do you trust me?",
+        buttons: ["Of course"]
+      },
+      {
+        text: "Good.<br>Are you smiling right now?",
+        buttons: ["Maybe 😌"]
+      },
+      {
+        text: "Do you know how special you are to me?",
+        buttons: ["I think so"]
+      },
+      {
+        text: "If I told you this question matters a lot…<br>would you stay until the end?",
+        buttons: ["I'm staying"]
+      },
+      {
+        text: "Be honest.<br>Are you a little curious about what I'm about to ask?",
+        buttons: ["Yes 👀"]
+      },
+      {
+        text: "Before I ask…<br>Do you know that I really care about you?",
+        buttons: ["Yes"]
+      },
+      {
+        text: "Okay.<br>One last question before I ask <i>the</i> question.<br><br>Are you ready?",
+        buttons: ["I'm ready"]
+      }
+    ];
+
+    let currentStep = 0;
+
+    const textEl = document.getElementById("text");
+    const buttonsEl = document.getElementById("buttons");
+    const container = document.getElementById("container");
+
+    function renderStep() {
+      const step = steps[currentStep];
+
+      container.classList.add("fade-out");
+
+      setTimeout(() => {
+        textEl.innerHTML = step.text;
+        buttonsEl.innerHTML = "";
+
+        step.buttons.forEach(label => {
+          const btn = document.createElement("button");
+          btn.textContent = label;
+          btn.onclick = nextStep;
+          buttonsEl.appendChild(btn);
+        });
+
+        container.classList.remove("fade-out");
+      }, 400);
+    }
+
+    function nextStep() {
+      currentStep++;
+      if (currentStep < steps.length) {
+        renderStep();
+      } else {
+        showFinalQuestion();
+      }
+    }
+
+    function showFinalQuestion() {
+      container.classList.add("fade-out");
+
+      setTimeout(() => {
+        textEl.innerHTML =
+          "I've been wanting to ask you this for a while…<br><br><strong>Will you be my Valentine? 💖</strong>";
+
+        buttonsEl.innerHTML = `
+          <button onclick="sayYes()">Yes 💕</button>
+          <button id="noBtn" onclick="moveNoButton()">No</button>
+        `;
+
+        container.classList.remove("fade-out");
+      }, 400);
+    }
+
+    function sayYes() {
+      container.classList.add("fade-out");
+
+      setTimeout(() => {
+        textEl.innerHTML = `
+          <div style="font-size: 1.5rem; margin-bottom: 5px;">You just made me the happiest person! 💕</div>
+          <img src="https://media1.tenor.com/m/sDnPpFHgPtIAAAAC/the-office.gif" alt="Happy meme" style="max-width: 100%; border-radius: 10px; margin: 10px 0;">
+          <div style="font-size: 1.3rem; margin-top: 5px;">Happy Valentine's Day! 🌹</div>
+        `;
+        buttonsEl.innerHTML = "";
+        
+        // Create floating hearts effect
+        for (let i = 0; i < 20; i++) {
+          setTimeout(() => createHeart(), i * 100);
+        }
+
+        for (let i = 0; i < 50; i++) {
+          setTimeout(() => createConfetti(), i * 50);
+        }
+
+        container.classList.remove("fade-out");
+      }, 400);
+    }
+
+    function moveNoButton() {
+      const noBtn = document.getElementById("noBtn");
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      
+      noBtn.style.position = "fixed";
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.top = window.innerHeight + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 2000);
+    }
+
+    function createConfetti() {
+      const confetti = document.createElement("div");
+      confetti.className = "confetti";
+      
+      const colors = ['#ff4d88', '#ffb3d9', '#ff6b9d', '#ffc0cb', '#ff1493', '#ff69b4'];
+      confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+      confetti.style.left = Math.random() * window.innerWidth + "px";
+      confetti.style.top = "-10px";
+      confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+      
+      document.body.appendChild(confetti);
+
+      setTimeout(() => confetti.remove(), 3000);
+    }
+
+    renderStep();
+  </script>
+
+</body>
+</html>
